@@ -89,6 +89,16 @@ test("a build without a Git folder asks the host", async () => {
   expect(await builtFrom(dir, { VERCEL_GIT_COMMIT_SHA: `${"0123456789abcdef".repeat(4)}0` })).toBe("");
 });
 
+test.each([
+  "CIRCLE_SHA1",
+  "BUILDKITE_COMMIT",
+  "TRAVIS_COMMIT",
+  "DRONE_COMMIT_SHA",
+])("a build without Git reads the %s commit", async (name) => {
+  const dir = temporaryFolder();
+  expect(await builtFrom(dir, { [name]: "0123456789abcdef0123456789abcdef01234567" })).toBe("0123456789");
+});
+
 test("a pull request in GitHub Actions shows the pushed commit, not the temporary merge", async () => {
   const dir = repo();
   git(dir, "checkout", "--quiet", "-b", "topic");

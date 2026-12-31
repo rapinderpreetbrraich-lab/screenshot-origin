@@ -18,7 +18,20 @@ async function git(dir: string, ...args: string[]): Promise<string | undefined> 
 }
 
 /** Where hosts write the commit, for builds without a Git folder. */
-const HOSTS = ["VERCEL_GIT_COMMIT_SHA", "COMMIT_REF", "CF_PAGES_COMMIT_SHA", "RENDER_GIT_COMMIT", "GITHUB_SHA", "CI_COMMIT_SHA"];
+// Providers expose the commit under different names when the build has no `.git` folder.
+// Keep the order stable so a user-supplied platform-specific value wins over a generic one.
+const HOSTS = [
+  "VERCEL_GIT_COMMIT_SHA",
+  "COMMIT_REF",
+  "CF_PAGES_COMMIT_SHA",
+  "RENDER_GIT_COMMIT",
+  "GITHUB_SHA",
+  "CI_COMMIT_SHA",
+  "CIRCLE_SHA1",
+  "BUILDKITE_COMMIT",
+  "TRAVIS_COMMIT",
+  "DRONE_COMMIT_SHA",
+];
 
 /** Up to 40 characters, or 64 in repos that use SHA-256. */
 export const isCommit = (text: string | undefined): text is string => /^[0-9a-f]{7,64}$/.test(text ?? "");

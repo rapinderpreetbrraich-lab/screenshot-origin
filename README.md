@@ -61,6 +61,8 @@ Other hosts do not say it in a way that is certain, so there the code stays off.
 screenshotOrigin({ show: process.env.CF_PAGES_BRANCH === "main" ? "preview" : "always" })
 ```
 
+When a deployment has no `.git` folder, the commit is read from the host's build environment when it is available. Vercel, Netlify, Cloudflare Pages, Render, GitHub Actions, GitLab CI, CircleCI, Buildkite, Travis CI and Drone are recognised. Use the `commit` option for another host.
+
 ### Other options
 
 | Option | Meaning |
